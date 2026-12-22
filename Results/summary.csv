@@ -1,0 +1,7 @@
+dataset,model,method,method_detail,metric,score,trainable_params,trainable_pct,peak_memory_gb,time_total_min,throughput_examples_s,epochs_to_95pct,score_retained_pct,memory_saved_pct,time_saved_pct
+AG-News,roberta-base,Full Fine-Tuning,Full Fine-Tuning,Accuracy,0.9534,124648708,100.0,6.45,157.5033,1985.1,3,100.0,0.0,0.0
+AG-News,roberta-base,LoRA,"LoRA (r=8, α=32)",Accuracy,0.9412,888580,0.71,4.31,102.0067,1702.8,4,98.7204,33.1783,35.2352
+AG-News,roberta-base,Prefix-Tuning,Prefix-Tuning (20 tokens),Accuracy,0.9265,352000,0.28,3.85,83.045,1821.4,5,97.1785,40.3101,47.2741
+CommonGen,bart-base,Full Fine-Tuning,Full Fine-Tuning,BLEU-4,0.347,139420000,100.0,7.85,214.0017,610.5,6,100.0,0.0,0.0
+CommonGen,bart-base,LoRA,"LoRA (r=8, α=32)",BLEU-4,0.329,920000,0.66,5.1,147.3533,740.4,6,94.8127,35.0318,31.1438
+CommonGen,bart-base,Prefix-Tuning,Prefix-Tuning (20 tokens),BLEU-4,0.301,480000,0.34,4.62,121.8417,792.2,7,86.7435,41.1465,43.0651
