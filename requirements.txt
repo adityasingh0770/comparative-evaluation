@@ -1,0 +1,12 @@
+# Training (Training.ipynb) - a CUDA GPU is strongly recommended
+torch>=2.1
+transformers>=4.46
+datasets>=2.20
+peft>=0.12
+evaluate>=0.4
+accelerate>=0.30
+scikit-learn>=1.3
+# Results aggregation (compare_results.py) - CPU only
+numpy>=1.26
+pandas>=2.0
+matplotlib>=3.8
