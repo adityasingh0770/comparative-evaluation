@@ -21,6 +21,8 @@ The strategies are compared on two representative NLP tasks:
 
 Generated from `Results/Jsons/` by `compare_results.py` (also saved as [`Results/summary.md`](Results/summary.md) and `Results/summary.csv`). All runs used 8 epochs and seed 42.
 
+> The result files were produced by an earlier revision of `Training.ipynb`: they store the score as `test_metric`, while the current CommonGen cells save it as `BLEU`. Re-running the notebook may give slightly different numbers.
+
 | Task | Method | Score | % of Full FT | Trainable params | Trainable % | Peak GPU mem (GB) | Train time (min) | Memory saved | Time saved |
 |---|---|---|---|---|---|---|---|---|---|
 | AG News (RoBERTa) | Full Fine-Tuning | **0.9534** acc | 100.0% | 124,648,708 | 100% | 6.45 | 158 | — | — |
@@ -87,7 +89,7 @@ Run the helper cell first, then any experiment cell. Each one writes `out/<run>/
 - **Single seed (42).** Differences under about 1 point should not be treated as significant without more seeds.
 - **AG News has no separate validation split.** The notebook uses the test split for both per-epoch evaluation and the final score. A held-out validation split carved from training would be stricter.
 - **CommonGen BLEU is computed on the first 200 test examples** with the default generation settings. CommonGen's references are multi-reference, so BLEU here is a relative comparison, not a leaderboard number.
-- **Label padding.** The BART preprocessing pads target sequences with the pad token rather than `-100`, so padding positions contribute to the loss. Masking them would likely raise all three CommonGen scores; it is left as-is so the code matches the reported results.
+- **Label padding.** The BART preprocessing pads target sequences with the pad token rather than `-100`, so padding positions contribute to the loss. Masking them (and decoding references with `-100` replaced) would likely raise all three CommonGen scores.
 
 ## Possible extensions
 

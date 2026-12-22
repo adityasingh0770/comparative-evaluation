@@ -28,7 +28,7 @@ def load_results() -> pd.DataFrame:
     rows = []
     for path in sorted(JSON_DIR.glob("*.json")):
         d = json.loads(path.read_text(encoding="utf-8"))
-        # Notebook runs save "test_metric"; older CommonGen runs used "BLEU".
+        # Committed result files use "test_metric"; the current CommonGen notebook cells save "BLEU".
         score = d.get("test_metric", d.get("BLEU"))
         rows.append({
             "dataset": d["dataset"],
